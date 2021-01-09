@@ -13,6 +13,7 @@ Overall functionality:
 * should provide high level access to functionality
 * should provide multiplayer gaming abstraction
 * should provide MQTT interface to MQTT broker
+* new firmware must be installable over the air, triggered by X16 interface
 
 X16 interface usage:
 
