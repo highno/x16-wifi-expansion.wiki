@@ -3,7 +3,7 @@ Welcome to the x16-wifi-expansion wiki!
 Here we organize and structurize the work on an ESP-enabled expansion card for the [Commander X16](https://www.commanderx16.com/) 8 bit computer.
 
 There are several working areas at the moment:
-* [Functionality](Functionality)
+* [Functional](Functionality)
 * Architecture
 * ESP-Software
 * X16 Driver
