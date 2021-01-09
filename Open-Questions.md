@@ -6,4 +6,5 @@ Here are the questions:
 
 * Which ESP32 package should be used?
 * Do we need external antenna connection?
-** _highno:_ I would rather not take these but deliver an all integrated card. The card may be to fragile for external antenna connectors.
+    * _highno:_ I would rather not take these but deliver an all integrated card. The card may be to fragile for external antenna connectors.
+* ...
