@@ -5,7 +5,14 @@ To have some kind of order, this list will work with sections of different topic
 
 Overall functionality:
 
-* 
+* must connect to WiFi networks
+* must offload TCP/IP (from X16)
+* must manage http and https connections
+* should enable bluetooth access
+* must provide low level access to functionality
+* should provide high level access to functionality
+* should provide multiplayer gaming abstraction
+* should provide MQTT interface to MQTT broker
 
 X16 interface usage:
 
