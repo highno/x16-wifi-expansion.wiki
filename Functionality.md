@@ -5,10 +5,14 @@ To have some kind of order, this list will work with sections of different topic
 
 Overall functionality:
 * 
+
 X16 interface usage:
 * 
+
 Behaviour:
 * 
+
 Security:
 * 
+
 
