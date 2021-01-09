@@ -7,7 +7,7 @@ There are several working areas at the moment:
 * [Nonfunctional Requirements](Nonfunctional-Requirements)
 * [Open Questions](Open-Questions)
 * [Board Design](Board-Design)
-* Architecture
-* ESP-Software
+* [Architecture](Architecture)
+* [ESP Firmware](ESP-Firmware)
 * X16 Driver
 * Example Code
