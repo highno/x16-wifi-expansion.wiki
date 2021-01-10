@@ -7,7 +7,7 @@ Here are the questions:
 * Which ESP32 package should be used?
 * Do we need external antenna connection?
     * _highno:_ I would rather not take these but deliver an all integrated card. The card may be to fragile for external antenna connectors.
-    * _JummyDansbo:_ I would definitely prefer the option for an external antenna if it does not drive up cost too much.
+    * _JimmyDansbo:_ I would definitely prefer the option for an external antenna if it does not drive up cost too much.
 * Do we integrate an SD card slot as a space to backup/buffer/cache stuff?
     * If so, then only via an internal slot, so no confusion arises with the X16 native card slot.
     * We will not integrate it without given use cases. Collected here:
