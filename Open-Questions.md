@@ -11,6 +11,11 @@ Here are the questions:
 * How much RAM would we need, especially if functions like adaptive webproxy need to cache certain elements?
     * _highno:_ I would go for 8 MB or 16 MB PSRAM - I believe there are WROOM32 editions of that size available
 * Will X16 architecture allow us to throw interrupts? Polling would be possible but "expansive"...
+    * _highno:_ Regarding [this post](https://www.commanderx16.com/forum/index.php?/topic/862-hardware-expansion-and-driver-handling/) there is a shared IRQ line. Handling of IRQs in kernal is unclear yet.
 * When and where do we get the specs for expansion cards regarding: dimensions, electrical connectors, safe zones, minimum phyical interface, backface design?
 * Do we get a reset signal on system reset?
+* Should we go with an ESP32 dev board (easy to program outside?) in a socket? 
+    * If not, should we socket the ESP itself? 
+    * Are there sockets for that?
+    * If we go for our own board, should there be a jumper to connect an FTDI adapter for debugging and external firmware flashing? This gives a nice hardware debug interface for the ESP anyway...
 * ...
