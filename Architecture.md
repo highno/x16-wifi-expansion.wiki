@@ -1,14 +1,19 @@
 This page discusses ideas about the overall architecture of the card and its interface.
 
 Data channeling:
-The original firmware, in which the ESP acts as an AT-based modem does only use one communications channel (RX/TX). All connections are multiplexed into that one physical connection. 
-Basically we have the same setup in the X16, but the X16 driver will do the demultiplexing. From a users point of view, there should be no knowledge needed about the implementation of that physical interface.
-We do have 32 I/O channels, so it is possible to expose more than one physical communication channel. This way it is possible to separate data from control information.
+The original firmware, in which the ESP acts as an AT-based modem does only use one communications channel (RX/TX). All connections are multiplexed into that one physical connection. Basically we have the same setup in the X16, but the X16 driver will do the demultiplexing. From a users point of view, there should be no knowledge needed about the implementation of that physical interface.
+We do have 32 I/O bytes, so it is possible to expose more than one physical communication channel. This way it is possible to separate data from control information.
+
 The original ESP communication design lacks priorities for communication channels. First come, first serve is the base mode of operation. If any communication channel is also seperately addressed and especially selected for incoming data transfer, priorisation is automatically made by the client software on the X16. Therefore an interface with communication channels, seperated into data and control channels should be implemented. The X16 should signal, which channel it likes to read data from. The ESP should always signal, which channel is being served via I/O at this moment.
+
 Either Interrupts or polling would need a method to check, which channel actually has data to be read by the X16. If there are conflicts because two channels have data, a priority decides which channel is advertised to have new data. Obviously this relates to a scheduler function for pseudo-parallel tasks. Taking always the first in line will possibly break the others if to much data is incoming on that channel. We need a mechanism to achive priorized handling of certain channels without losing low prio channels, hence a channel scheduler is needed.
+
 We could use a simple scheduler, that simply uses the channel number as the priority. Implementation is easy but prone to that "greedy channel" dilemma. Also, since channel numbers are being created by the ESP, the user has no way of selecting the desired priority by himself - other than creating the highest prio channel first.
+
 Giving the user a possibility to set (and modify) a channels priority is essential. But this still would not solve the problem of "greedy channels". 
+
 Having priority classes could allow a dynamic scheduling according to the user's needs, but still we would need a way to properly give each channel of the same priority class a chance of data transfers. 
+
 This could be realized by a ring buffer containing n elements, n being the number of channels in this class. Whenever a channel gets the right to transfer, the channel number is put on top of the buffer. If there is data for more than one channel in this priority class, we create an array of all pending channels. While this array has more than one element, we look at the ring buffer going backwards. We remove the channel that we find in the ring buffer from our array (if still in there). We stop eiter if there is only one channel in the array left and select that channel, or we went the ring buffer all the way to the start (which happens if the same channel is in the ring buffer multiple times). It the later is true, we simply select the first entry of our channel array. (This selection is not unfair because if two channels are left, the first one gets the first share and is on the ring buffer afterwards. On the next selection that channel is being removed from the array first, so the next one will get selected.)
 
 The interface should also mark the amount of data that is to be read in one request. That said, one data transfer register set should look like this:
